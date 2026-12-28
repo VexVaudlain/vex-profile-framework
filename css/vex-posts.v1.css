@@ -1,0 +1,202 @@
+/* Vex Post Framework v1.0 | Trigger Warning | RP narrative posts
+   Separate from vex-profile.v1.css. All styles are scoped to .vex-post.
+   Native membergroup variables are inherited from the posting character. */
+.vex-post {
+  --vex-post-accent: var(--mg1, var(--tw4-teal, #4db6ad));
+  --vex-post-accent-two: var(--mg2, var(--group-accent, #8acbc4));
+  --vex-post-text: var(--tw4-text, #e9e2da);
+  --vex-post-panel: var(--tw4-panel, #0b1b20);
+  --vex-post-line: color-mix(in srgb, var(--vex-post-accent-two) 36%, transparent);
+  --vex-post-fill: color-mix(in srgb, var(--vex-post-accent) 5%, transparent);
+  --vex-post-chip-line: color-mix(in srgb, var(--vex-post-accent-two) 30%, transparent);
+  --vex-post-chip-fill: color-mix(in srgb, var(--vex-post-accent-two) 7%, transparent);
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+  margin: 35px auto;
+  container-type: inline-size;
+  color: var(--vex-post-text);
+  font: 400 13.5px/1.9 Arial, Helvetica, sans-serif;
+  letter-spacing: .02em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.vex-post, .vex-post *, .vex-post *::before, .vex-post *::after { box-sizing: border-box; }
+
+/* Classic double frame; gentle tint rather than a full species gradient. */
+.vex-post .vex-post-frame {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 34px 38px 26px;
+  border: 1px solid color-mix(in srgb, var(--vex-post-accent) 58%, rgba(255,255,255,.08));
+  border-radius: 4px;
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--vex-post-accent) 8%, transparent), transparent 45%), linear-gradient(145deg, rgba(255,255,255,.025), transparent 45%), var(--vex-post-panel);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.024) inset, 0 0 45px rgba(0,0,0,.46) inset, 0 18px 45px rgba(0,0,0,.32);
+}
+.vex-post .vex-post-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--vex-post-accent-two) 22%, transparent);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: -1;
+}
+.vex-post .vex-post-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.02), transparent);
+  opacity: .42;
+  pointer-events: none;
+  z-index: -1;
+}
+html[data-tw4-theme="light"] .vex-post .vex-post-frame {
+  box-shadow: 0 0 0 1px rgba(255,255,255,.4) inset, 0 12px 30px rgba(38,60,65,.13);
+}
+
+/* Narrative. Native forum b/i/u and .tw-dialogue rules remain in control. */
+.vex-post .vex-post-body, .vex-post .vex-post-body p {
+  color: var(--vex-post-text);
+  font: 400 13.5px/1.9 Arial, Helvetica, sans-serif;
+  letter-spacing: .02em;
+  text-align: justify;
+  text-align-last: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vex-post .vex-post-body p { margin: 0 0 1.9em; padding: 0; }
+.vex-post .vex-post-body p:last-child { margin-bottom: 0; }
+.vex-post .vex-post-body img { max-width: 100%; height: auto; }
+
+/* Optional scene setting; choose one, two or three images. */
+.vex-post .vex-post-images {
+  display: grid;
+  grid-template-columns: repeat(var(--vex-post-cols, 1), minmax(0,1fr));
+  align-items: start;
+  gap: 8px;
+  margin: 0 0 24px;
+  min-width: 0;
+}
+.vex-post .vex-post-images.vex-post-images-1 { --vex-post-cols: 1; --vex-post-image-ratio: 16/6; }
+.vex-post .vex-post-images.vex-post-images-2 { --vex-post-cols: 2; --vex-post-image-ratio: 16/10; }
+.vex-post .vex-post-images.vex-post-images-3 { --vex-post-cols: 3; --vex-post-image-ratio: 1/1; }
+.vex-post .vex-post-images > img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  min-width: 0;
+  min-height: 0 !important;
+  aspect-ratio: var(--vex-post-image-ratio, 16/6);
+  object-fit: cover !important;
+  object-position: center center;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--vex-post-line);
+  border-radius: 5px;
+  filter: none;
+  transform: none;
+}
+
+/* Classic diamond separator. Always present, even with no footer modules. */
+.vex-post .vex-post-divider { position: relative; height: 24px; width: 100%; margin: 17px 0 0; }
+.vex-post .vex-post-divider::before, .vex-post .vex-post-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 19px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--vex-post-accent) 48%, transparent));
+}
+.vex-post .vex-post-divider::before { left: 0; }
+.vex-post .vex-post-divider::after { right: 0; transform: scaleX(-1); }
+.vex-post .vex-post-divider > span {
+  position: absolute;
+  left: 50%; top: 50%; width: 8px; height: 8px;
+  border: 1px solid var(--vex-post-accent-two);
+  transform: translate(-50%,-50%) rotate(45deg);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--vex-post-accent) 35%, transparent);
+}
+
+/* Translation note: profile vex-pill + vex-note, with Arial. */
+.vex-post .vex-post-translations {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--vex-post-line);
+  border-radius: 9px;
+  background: var(--vex-post-fill);
+  color: var(--vex-post-text);
+  font: 400 13.5px/1.85 Arial, Helvetica, sans-serif;
+  letter-spacing: .02em;
+  text-align: left;
+}
+.vex-post .vex-post-note-title {
+  display: block;
+  color: var(--vex-post-accent);
+  font: 700 9px/1.5 Arial, Helvetica, sans-serif;
+  letter-spacing: 1.15px;
+  text-transform: uppercase;
+}
+.vex-post .vex-post-translation { display: block; min-width: 0; }
+.vex-post .vex-post-translation + .vex-post-translation { margin-top: 3px; }
+.vex-post .vex-post-phrase { font-style: italic; color: var(--vex-post-accent); }
+
+/* Compact optional metadata, matching profile vex-tags. */
+.vex-post .vex-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 12px 0 0;
+  text-align: center;
+}
+.vex-post .vex-post-meta > .vex-post-chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 9px;
+  border: 1px solid var(--vex-post-chip-line);
+  border-radius: 6px;
+  background: var(--vex-post-chip-fill);
+  color: var(--vex-post-text);
+  font: 400 12px/1.35 Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.vex-post .vex-post-chip a { color: inherit; text-decoration: none; }
+.vex-post .vex-post-chip a:hover, .vex-post .vex-post-chip a:focus-visible { text-decoration: underline; }
+.vex-post .vex-post-meta:empty, .vex-post .vex-post-images:empty, .vex-post .vex-post-translations:empty { display: none; }
+/* Ignore structural line breaks inserted by the forum, not narrative breaks. */
+.vex-post > br, .vex-post .vex-post-frame > br, .vex-post .vex-post-images > br, .vex-post .vex-post-meta > br { display: none; }
+
+/* Respond to the available post width, even when a mini-profile sits beside it. */
+@container (max-width: 500px) {
+  .vex-post .vex-post-frame { padding: 28px 24px 22px; }
+  .vex-post .vex-post-images { gap: 6px; margin-bottom: 20px; }
+  .vex-post .vex-post-images.vex-post-images-1 { --vex-post-image-ratio: 16/9; }
+}
+@container (max-width: 350px) {
+  .vex-post .vex-post-frame { padding: 22px 16px 18px; }
+  .vex-post .vex-post-frame::before { inset: 5px; }
+  .vex-post .vex-post-translations { padding: 10px; }
+  .vex-post .vex-post-images { gap: 4px; }
+}
+@media (max-width: 640px) {
+  .vex-post { margin: 24px auto; }
+  .vex-post .vex-post-frame { padding: 28px 24px 22px; }
+}
+@media (max-width: 380px) {
+  .vex-post .vex-post-frame { padding: 22px 16px 18px; }
+}
