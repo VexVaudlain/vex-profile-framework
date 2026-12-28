@@ -67,7 +67,7 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.vex-post .vex-post-body p { margin: 0 0 1.9em; padding: 0; }
+.vex-post .vex-post-body p { margin: 0 0 1.8em; padding: 0; }
 .vex-post .vex-post-body p:last-child { margin-bottom: 0; }
 .vex-post .vex-post-body img { max-width: 100%; height: auto; }
 
