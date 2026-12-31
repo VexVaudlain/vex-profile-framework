@@ -111,3 +111,18 @@
 .vex-profile a.vex-link-card:focus-visible{outline:2px solid var(--vex-accent);outline-offset:2px;}
 @media(max-width:600px){.vex-profile .vex-link-grid-2{grid-template-columns:minmax(0,1fr);}.vex-profile a.vex-link-card{padding:13px 14px;}}
 @media(prefers-reduced-motion:reduce){.vex-profile a.vex-link-card{transition:none;}.vex-profile a.vex-link-card:hover,.vex-profile a.vex-link-card:focus-visible{transform:none;}}
+
+/* Vex standalone wide images — 660 × 264px at full width.
+   Keep the separate image-and-information split layout untouched. */
+.vex-profile img.vex-split-image:not(.vex-split-frame img) {
+  display: block !important;
+  width: 100% !important;
+  max-width: 660px !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  aspect-ratio: 5 / 2 !important;
+  object-fit: cover;
+  object-position: center center;
+  margin: 0 auto 16px !important;
+}
