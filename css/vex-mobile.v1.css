@@ -1,5 +1,5 @@
-/* Vex Mobile RP v1 | scoped, responsive, species-aware */
-.vex-mobile{--vm-accent:var(--mg2,var(--group-accent,var(--tw4-teal,#60aaa8)));--vm-text:var(--tw4-text,#e9e2da);--vm-muted:var(--tw4-muted,#a5b2b3);--vm-panel:var(--tw4-panel,#0b1b20);--vm-raised:var(--tw4-panel-light,#16313a);--vm-line:color-mix(in srgb,var(--vm-accent) 32%,var(--vm-panel));width:100%;max-width:480px;margin:22px auto;color:var(--vm-text);font:400 13.5px/1.6 Arial,Helvetica,sans-serif;text-align:left;letter-spacing:0;min-width:0;overflow-wrap:anywhere}
+/* Vex Mobile RP v1.2 | fixed-height conversation screen */
+.vex-mobile{--vm-screen-height:640px;--vm-accent:var(--mg2,var(--group-accent,var(--tw4-teal,#60aaa8)));--vm-text:var(--tw4-text,#e9e2da);--vm-muted:var(--tw4-muted,#a5b2b3);--vm-panel:var(--tw4-panel,#0b1b20);--vm-raised:var(--tw4-panel-light,#16313a);--vm-line:color-mix(in srgb,var(--vm-accent) 32%,var(--vm-panel));width:100%;max-width:480px;margin:22px auto;color:var(--vm-text);font:400 13.5px/1.6 Arial,Helvetica,sans-serif;text-align:left;letter-spacing:0;min-width:0;overflow-wrap:anywhere}
 .vex-mobile,.vex-mobile *,.vex-mobile *::before,.vex-mobile *::after{box-sizing:border-box}
 .vex-mobile .vm-screen{border:1px solid var(--vm-line);border-radius:18px;overflow:hidden;background:var(--vm-panel);box-shadow:0 8px 28px #0002}
 .vex-mobile .vm-header{display:flex;align-items:center;gap:11px;padding:13px 15px;background:linear-gradient(115deg,color-mix(in srgb,var(--vm-accent) 10%,var(--vm-raised)),var(--vm-panel));border-bottom:1px solid var(--vm-line);min-width:0}
@@ -20,3 +20,14 @@
 .vex-mobile .vm-footer{display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--vm-panel);border-top:1px solid var(--vm-line)}.vex-mobile .vm-input{flex:1;min-width:0;border:1px solid var(--vm-line);border-radius:18px;padding:7px 12px;color:var(--vm-muted);font:400 12px/1.5 Arial,sans-serif;background:color-mix(in srgb,var(--vm-raised) 50%,var(--vm-panel))}.vex-mobile .vm-send{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;flex:none;border:1px solid var(--vm-line);background:color-mix(in srgb,var(--vm-accent) 17%,var(--vm-panel));color:var(--vm-text);font:400 16px/1 Arial,sans-serif}
 .vex-mobile .vm-translations{margin:12px 0 0;border:1px solid var(--vm-line);border-radius:9px;padding:11px 14px;background:color-mix(in srgb,var(--vm-accent) 5%,var(--vm-panel));font:400 13.5px/1.65 Arial,sans-serif}.vex-mobile .vm-note-title{display:block;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--vm-muted);margin-bottom:5px}.vex-mobile .vm-translation{display:block;white-space:pre-wrap;margin:3px 0}.vex-mobile .vm-phrase{font-style:italic;color:var(--vm-text)}
 @media(max-width:480px){.vex-mobile{margin:12px auto}.vex-mobile .vm-messages{padding:12px 9px 15px;gap:12px}.vex-mobile .vm-header{padding:11px}.vex-mobile .vm-bubble{max-width:94%;padding:8px 10px}.vex-mobile .vm-group{gap:5px}.vex-mobile .vm-avatar{width:26px;height:26px}}
+
+/* Fixed phone screen; only the conversation scrolls.
+   Auto top margin consumes spare room without hiding overflowing messages. */
+.vex-mobile .vm-screen{display:flex;flex-direction:column;height:var(--vm-screen-height);min-height:var(--vm-screen-height);max-height:var(--vm-screen-height)}
+.vex-mobile .vm-header,.vex-mobile .vm-footer{flex:0 0 auto}
+.vex-mobile .vm-messages{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--vm-line) var(--vm-panel);scrollbar-gutter:stable}
+.vex-mobile .vm-messages>*{flex-shrink:0}
+.vex-mobile .vm-messages>:first-child{margin-top:auto}
+.vex-mobile .vm-messages::-webkit-scrollbar{width:6px}
+.vex-mobile .vm-messages::-webkit-scrollbar-track{background:var(--vm-panel)}
+.vex-mobile .vm-messages::-webkit-scrollbar-thumb{background:var(--vm-line);border-radius:6px}
