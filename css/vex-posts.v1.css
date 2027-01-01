@@ -20,8 +20,6 @@
   container-type: inline-size;
   color: var(--vex-post-text);
   font: 400 var(--vex-post-font-size)/1.8 var(--vex-post-font);
-  font-family:var(--vex-post-font)!important;
-  font-size:var(--vex-post-font-size)!important;
   letter-spacing: .02em;
   text-align: left;
   overflow-wrap: anywhere;
@@ -65,8 +63,6 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
 .vex-post .vex-post-body, .vex-post .vex-post-body p {
   color: var(--vex-post-text);
   font: 400 var(--vex-post-font-size)/1.8 var(--vex-post-font);
-  font-family:var(--vex-post-font)!important;
-  font-size:var(--vex-post-font-size)!important;
   letter-spacing: .02em;
   text-align: justify;
   text-align-last: auto;
@@ -148,7 +144,7 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
 .vex-post .vex-post-note-title {
   display: block;
   color: var(--vex-post-accent);
-  font: 700 9px/1.5 var(--vex-post-font);
+  font: 700 9px/1.5 Arial, Helvetica, sans-serif;
   letter-spacing: 1.15px;
   text-transform: uppercase;
 }
@@ -175,7 +171,7 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
   border-radius: 6px;
   background: var(--vex-post-chip-fill);
   color: var(--vex-post-text);
-  font: 400 var(--vex-post-font-size)/1.35 var(--vex-post-font);
+  font: 400 12px/1.35 Arial, Helvetica, sans-serif;
   letter-spacing: 0;
   text-transform: none;
   white-space: normal;
@@ -207,6 +203,6 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
   .vex-post .vex-post-frame { padding: 22px 16px 18px; }
 }
 
-/* Keep the native forum dialogue weight and colour; use the shared reading face. */
-.vex-post .vex-post-body :is(p,li,b,strong,i,em,u,s,span,a,blockquote){font-family:var(--vex-post-font)!important;font-size:var(--vex-post-font-size)!important;}
-.vex-post .vex-post-body :is(h1,h2,h3,h4,h5,h6){font-family:var(--vex-post-font)!important;}
+/* Reading text only; keep the original compact UI typography. */
+.vex-post .vex-post-body,.vex-post .vex-post-body :is(p,li,blockquote),.vex-post .vex-post-translations{font-family:var(--vex-post-font)!important;font-size:var(--vex-post-font-size)!important;}
+.vex-post .vex-post-body :is(b,strong,i,em,u,s,span,a){font-family:inherit!important;}
