@@ -2,7 +2,7 @@
    Separate from vex-profile.v1.css. All styles are scoped to .vex-post.
    Native membergroup variables are inherited from the posting character. */
 .vex-post {
-  --vex-post-font: Verdana, Geneva, sans-serif;
+  --vex-post-font: Tahoma, Arial, sans-serif;
   --vex-post-font-size: 13px;
   --vex-post-accent: var(--mg1, var(--tw4-teal, #4db6ad));
   --vex-post-accent-two: var(--mg2, var(--group-accent, #8acbc4));
