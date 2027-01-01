@@ -1,5 +1,5 @@
 /* Vex Profile Framework v1.0 | Trigger Warning | reusable species-aware components */
-.vex-profile{--vex-font:Tahoma,Arial,sans-serif;--vex-font-size:13px;--vex-reading-size:13.5px;--vex-reading-spacing:.5px;--vex-reading-leading:1.8;--vex-accent:var(--mg2,var(--group-accent,currentColor));--vex-soft:var(--mg1,var(--tw4-text,currentColor));--vex-line:color-mix(in srgb,var(--vex-accent) 36%,transparent);--vex-fill:color-mix(in srgb,var(--vex-soft) 5%,transparent);width:100%;max-width:100%;box-sizing:border-box;text-align:left;line-height:1.75}
+.vex-profile{--vex-font:Tahoma,Arial,sans-serif;--vex-font-size:13px;--vex-reading-size:13.5px;--vex-reading-spacing:.5px;--vex-reading-leading:1.72;--vex-accent:var(--mg2,var(--group-accent,currentColor));--vex-soft:var(--mg1,var(--tw4-text,currentColor));--vex-line:color-mix(in srgb,var(--vex-accent) 36%,transparent);--vex-fill:color-mix(in srgb,var(--vex-soft) 5%,transparent);width:100%;max-width:100%;box-sizing:border-box;text-align:left;line-height:1.75}
 .vex-profile *, .vex-profile *::before,.vex-profile *::after{box-sizing:border-box}
 .vex-profile p{margin:0 0 12px;padding:0;line-height:var(--vex-reading-leading);text-align:justify}
 .vex-profile p:last-child{margin-bottom:0}
