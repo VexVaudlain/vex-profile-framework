@@ -2,6 +2,8 @@
    Separate from vex-profile.v1.css. All styles are scoped to .vex-post.
    Native membergroup variables are inherited from the posting character. */
 .vex-post {
+  --vex-post-font: Verdana, Geneva, sans-serif;
+  --vex-post-font-size: 13px;
   --vex-post-accent: var(--mg1, var(--tw4-teal, #4db6ad));
   --vex-post-accent-two: var(--mg2, var(--group-accent, #8acbc4));
   --vex-post-text: var(--tw4-text, #e9e2da);
@@ -17,7 +19,9 @@
   margin: 35px auto;
   container-type: inline-size;
   color: var(--vex-post-text);
-  font: 400 13.5px/1.8 Arial, Helvetica, sans-serif;
+  font: 400 var(--vex-post-font-size)/1.8 var(--vex-post-font);
+  font-family:var(--vex-post-font)!important;
+  font-size:var(--vex-post-font-size)!important;
   letter-spacing: .02em;
   text-align: left;
   overflow-wrap: anywhere;
@@ -60,7 +64,9 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
 /* Narrative. Native forum b/i/u and .tw-dialogue rules remain in control. */
 .vex-post .vex-post-body, .vex-post .vex-post-body p {
   color: var(--vex-post-text);
-  font: 400 13.5px/1.8 Arial, Helvetica, sans-serif;
+  font: 400 var(--vex-post-font-size)/1.8 var(--vex-post-font);
+  font-family:var(--vex-post-font)!important;
+  font-size:var(--vex-post-font-size)!important;
   letter-spacing: .02em;
   text-align: justify;
   text-align-last: auto;
@@ -135,14 +141,14 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
   border-radius: 9px;
   background: var(--vex-post-fill);
   color: var(--vex-post-text);
-  font: 400 13.5px/1.85 Arial, Helvetica, sans-serif;
+  font: 400 var(--vex-post-font-size)/1.85 var(--vex-post-font);
   letter-spacing: .02em;
   text-align: left;
 }
 .vex-post .vex-post-note-title {
   display: block;
   color: var(--vex-post-accent);
-  font: 700 9px/1.5 Arial, Helvetica, sans-serif;
+  font: 700 9px/1.5 var(--vex-post-font);
   letter-spacing: 1.15px;
   text-transform: uppercase;
 }
@@ -169,7 +175,7 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
   border-radius: 6px;
   background: var(--vex-post-chip-fill);
   color: var(--vex-post-text);
-  font: 400 12px/1.35 Arial, Helvetica, sans-serif;
+  font: 400 var(--vex-post-font-size)/1.35 var(--vex-post-font);
   letter-spacing: 0;
   text-transform: none;
   white-space: normal;
@@ -200,3 +206,7 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
 @media (max-width: 380px) {
   .vex-post .vex-post-frame { padding: 22px 16px 18px; }
 }
+
+/* Keep the native forum dialogue weight and colour; use the shared reading face. */
+.vex-post .vex-post-body :is(p,li,b,strong,i,em,u,s,span,a,blockquote){font-family:var(--vex-post-font)!important;font-size:var(--vex-post-font-size)!important;}
+.vex-post .vex-post-body :is(h1,h2,h3,h4,h5,h6){font-family:var(--vex-post-font)!important;}
