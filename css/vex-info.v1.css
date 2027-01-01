@@ -99,3 +99,19 @@ body.tw4-skin .vex-info a.vex-info-link:hover {
 
 /* Keep ordinary inline prose in the reading face, without restyling headings. */
 .vex-info :is(p,li) :is(b,strong,i,em,u,s,a,span){font-family:var(--vi-body)!important;font-size:inherit!important;}
+
+/* Info long-form reading typography — keep compact components unchanged. */
+.vex-info {
+    --vi-reading-size: 13.5px;
+    --vi-reading-leading: 1.8;
+    --vi-reading-spacing: 0.5px;
+}
+.vex-info :is(p,li):not(:where(.vex-info-note *, .vex-info-quote *, .vex-info-card *, .vex-info-facts *, .vex-info-rows *, .vex-info-links *, .vex-info-character-looking *, .vex-info-footer *)) {
+    font-size: var(--vi-reading-size) !important;
+    line-height: var(--vi-reading-leading) !important;
+    letter-spacing: var(--vi-reading-spacing) !important;
+}
+.vex-info p:not(:where(.vex-info-note *, .vex-info-quote *, .vex-info-card *, .vex-info-facts *, .vex-info-rows *, .vex-info-links *, .vex-info-character-looking *, .vex-info-footer *)) {
+    text-align: justify !important;
+    text-align-last: auto !important;
+}
