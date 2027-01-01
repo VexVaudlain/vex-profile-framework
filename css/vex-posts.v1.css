@@ -174,7 +174,7 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
   border-radius: 6px;
   background: var(--vex-post-chip-fill);
   color: var(--vex-post-text);
-  font: 400 12px/1.35 Arial, Helvetica, sans-serif;
+  font: 400 12px/1.35 var(--vex-post-font);
   letter-spacing: 0;
   text-transform: none;
   white-space: normal;
