@@ -4,6 +4,9 @@
 .vex-post {
   --vex-post-font: Tahoma, Arial, sans-serif;
   --vex-post-font-size: 13px;
+  --vex-post-reading-size: 13.5px;
+  --vex-post-reading-spacing: .5px;
+  --vex-post-reading-leading: 1.8;
   --vex-post-accent: var(--mg1, var(--tw4-teal, #4db6ad));
   --vex-post-accent-two: var(--mg2, var(--group-accent, #8acbc4));
   --vex-post-text: var(--tw4-text, #e9e2da);
@@ -62,8 +65,8 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
 /* Narrative. Native forum b/i/u and .tw-dialogue rules remain in control. */
 .vex-post .vex-post-body, .vex-post .vex-post-body p {
   color: var(--vex-post-text);
-  font: 400 var(--vex-post-font-size)/1.8 var(--vex-post-font);
-  letter-spacing: .02em;
+  font: 400 var(--vex-post-reading-size)/var(--vex-post-reading-leading) var(--vex-post-font);
+  letter-spacing: var(--vex-post-reading-spacing);
   text-align: justify;
   text-align-last: auto;
   min-width: 0;
@@ -204,5 +207,6 @@ html[data-tw4-theme="light"] .vex-post .vex-post-frame {
 }
 
 /* Reading text only; keep the original compact UI typography. */
-.vex-post .vex-post-body,.vex-post .vex-post-body :is(p,li,blockquote),.vex-post .vex-post-translations{font-family:var(--vex-post-font)!important;font-size:var(--vex-post-font-size)!important;}
+.vex-post .vex-post-body,.vex-post .vex-post-body :is(p,li,blockquote){font-family:var(--vex-post-font)!important;font-size:var(--vex-post-reading-size)!important;line-height:var(--vex-post-reading-leading)!important;letter-spacing:var(--vex-post-reading-spacing)!important;}
+.vex-post .vex-post-translations{font-family:var(--vex-post-font)!important;font-size:var(--vex-post-font-size)!important;}
 .vex-post .vex-post-body :is(b,strong,i,em,u,s,span,a){font-family:inherit!important;}

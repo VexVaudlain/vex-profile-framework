@@ -1,7 +1,7 @@
 /* Vex Profile Framework v1.0 | Trigger Warning | reusable species-aware components */
-.vex-profile{--vex-font:Tahoma,Arial,sans-serif;--vex-font-size:13px;--vex-accent:var(--mg2,var(--group-accent,currentColor));--vex-soft:var(--mg1,var(--tw4-text,currentColor));--vex-line:color-mix(in srgb,var(--vex-accent) 36%,transparent);--vex-fill:color-mix(in srgb,var(--vex-soft) 5%,transparent);width:100%;max-width:100%;box-sizing:border-box;text-align:left;line-height:1.75}
+.vex-profile{--vex-font:Tahoma,Arial,sans-serif;--vex-font-size:13px;--vex-reading-size:13.5px;--vex-reading-spacing:.5px;--vex-reading-leading:1.8;--vex-accent:var(--mg2,var(--group-accent,currentColor));--vex-soft:var(--mg1,var(--tw4-text,currentColor));--vex-line:color-mix(in srgb,var(--vex-accent) 36%,transparent);--vex-fill:color-mix(in srgb,var(--vex-soft) 5%,transparent);width:100%;max-width:100%;box-sizing:border-box;text-align:left;line-height:1.75}
 .vex-profile *, .vex-profile *::before,.vex-profile *::after{box-sizing:border-box}
-.vex-profile p{margin:0 0 12px;padding:0;line-height:1.75;text-align:justify}
+.vex-profile p{margin:0 0 12px;padding:0;line-height:var(--vex-reading-leading);text-align:justify}
 .vex-profile p:last-child{margin-bottom:0}
 .vex-profile .vex-fact-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}
 .vex-profile .vex-pill{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:10px 14px;border:1px solid var(--vex-line);border-radius:9px;background:var(--vex-fill);min-width:0;line-height:1.4}
@@ -129,8 +129,10 @@
 
 /* Reading text only. Native headings, display captions, trait headings and small labels retain their original typography. */
 .vex-profile{font-family:var(--vex-font);font-size:var(--vex-font-size);}
-.vex-profile :is(p,li,blockquote,.vex-history-status,.twp-info-row-value,.twp-box-glass,.vex-link-card__desc),
-#tw-member-profile .vex-profile :is(p,li,blockquote,.vex-history-status,.twp-info-row-value,.twp-box-glass,.vex-link-card__desc){font-family:var(--vex-font)!important;font-size:var(--vex-font-size)!important;}
+.vex-profile :is(p,li,blockquote,.twp-box-glass),
+#tw-member-profile .vex-profile :is(p,li,blockquote,.twp-box-glass){font-family:var(--vex-font)!important;font-size:var(--vex-reading-size)!important;line-height:var(--vex-reading-leading)!important;letter-spacing:var(--vex-reading-spacing)!important;}
+.vex-profile :is(.vex-history-status,.twp-info-row-value,.vex-link-card__desc),
+#tw-member-profile .vex-profile :is(.vex-history-status,.twp-info-row-value,.vex-link-card__desc){font-family:var(--vex-font)!important;font-size:var(--vex-font-size)!important;}
 .vex-profile :is(p,li,blockquote) :is(b,strong,i,em,u,s,a){font-family:inherit!important;}
 /* Preserve the original native heading face in both the live profile and preview. */
 .vex-profile :is(h1,h2,h3,h4,h5,h7),#tw-member-profile .vex-profile :is(h1,h2,h3,h4,h5,h7){font-family:Georgia,serif!important;}
