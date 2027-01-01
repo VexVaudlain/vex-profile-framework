@@ -115,3 +115,23 @@ body.tw4-skin .vex-info a.vex-info-link:hover {
     text-align: justify !important;
     text-align-last: auto !important;
 }
+
+/* Rich timeline entries: separate layout, original compact timelines unchanged. */
+.vex-info .vex-info-timeline.vex-info-timeline-rich {
+    border-left: 0; margin: 16px 0; padding-left: 0;
+}
+.vex-info .vex-info-timeline-rich > .vex-info-event {
+    margin: 0; min-width: 0; padding: 0; container-type: inline-size;
+}
+.vex-info .vex-info-timeline-rich > .vex-info-event + .vex-info-event {
+    margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--vi-line);
+}
+.vex-info .vex-info-timeline-rich > .vex-info-event::before { content: none; }
+.vex-info .vex-info-event-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+.vex-info .vex-info-event-meta .vex-info-label { min-width: 0; }
+.vex-info .vex-info-event-status { flex-shrink: 0; }
+.vex-info .vex-info-event-people {
+    font: italic 13px/1.5 var(--vi-body); color: var(--vi-muted);
+    margin: 8px 0; overflow-wrap: anywhere;
+}
+.vex-info .vex-info-timeline-rich > .vex-info-event > :last-child { margin-bottom: 0 !important; }
